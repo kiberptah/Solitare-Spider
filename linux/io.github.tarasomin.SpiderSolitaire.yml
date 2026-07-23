@@ -1,0 +1,29 @@
+app-id: io.github.tarasomin.SpiderSolitaire
+runtime: org.gnome.Platform
+runtime-version: '48'
+sdk: org.gnome.Sdk
+command: spider-solitaire
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+modules:
+  - name: spider-solitaire
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 linux/spider-solitaire.py /app/bin/spider-solitaire
+      - mkdir -p /app/share/spider-solitaire
+      - cp -r app/* /app/share/spider-solitaire/
+      - install -Dm644 linux/io.github.tarasomin.SpiderSolitaire.desktop /app/share/applications/io.github.tarasomin.SpiderSolitaire.desktop
+      - install -Dm644 linux/io.github.tarasomin.SpiderSolitaire.svg /app/share/icons/hicolor/scalable/apps/io.github.tarasomin.SpiderSolitaire.svg
+      - install -Dm644 linux/io.github.tarasomin.SpiderSolitaire.metainfo.xml /app/share/metainfo/io.github.tarasomin.SpiderSolitaire.metainfo.xml
+    sources:
+      - type: dir
+        path: ..
+        skip:
+          - HD Playing Cards
+          - .claude
+          - .flatpak-builder
+          - build-dir

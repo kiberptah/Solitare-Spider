@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Spider Solitaire
+Comment=Classic spider solitaire card game
+Exec=spider-solitaire
+Icon=io.github.tarasomin.SpiderSolitaire
+Terminal=false
+Type=Application
+Categories=Game;CardGame;
+Keywords=cards;solitaire;spider;patience;

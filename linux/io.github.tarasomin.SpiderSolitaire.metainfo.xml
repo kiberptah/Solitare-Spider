@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.tarasomin.SpiderSolitaire</id>
+  <name>Spider Solitaire</name>
+  <summary>Classic spider solitaire card game</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>
+      A faithful remake of classic spider solitaire. Build descending
+      same-suit runs from King to Ace across ten columns to clear all
+      104 cards. Play with one to four suits, with undo, hints,
+      scoring, animations and sounds.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.tarasomin.SpiderSolitaire.desktop</launchable>
+  <categories>
+    <category>Game</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+</component>

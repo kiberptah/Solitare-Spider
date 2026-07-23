@@ -1,0 +1,231 @@
+:root {
+  --card-w: 110px;
+  --card-h: 155px;
+  --card-r: 7px;
+  --bg-top: #575DA4;
+  --bg-bottom: #343A84;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Segoe UI", "Cantarell", "Ubuntu", system-ui, sans-serif;
+  background: linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+/* ---------- toolbar ---------- */
+
+#toolbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(4px);
+  z-index: 1500;
+}
+
+.tb-left { display: flex; gap: 8px; }
+
+#toolbar button {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.10);
+  color: #fff;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+#toolbar button:hover { background: rgba(255, 255, 255, 0.22); }
+#toolbar button:active { background: rgba(255, 255, 255, 0.30); }
+#btn-sound { padding: 0 10px; font-size: 15px; }
+
+.tb-right { display: flex; gap: 18px; color: rgba(255, 255, 255, 0.75); font-size: 13px; }
+.tb-right .stat b { color: #fff; font-weight: 600; margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+/* ---------- table & cards ---------- */
+
+#table {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.slot {
+  position: absolute;
+  width: var(--card-w);
+  height: var(--card-h);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--card-r);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.card {
+  position: absolute;
+  width: var(--card-w);
+  height: var(--card-h);
+  top: 0; left: 0;
+  will-change: transform;
+  transition: transform 0.28s cubic-bezier(0.25, 0.9, 0.3, 1);
+  perspective: 900px;
+  cursor: default;
+}
+.card.grabbable { cursor: grab; }
+.card.dragging { transition: none; cursor: grabbing; }
+.no-anim .card { transition: none !important; }
+
+.card .inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.30s ease;
+}
+.no-anim .card .inner { transition: none !important; }
+.card:not(.faceup) .inner { transform: rotateY(180deg); }
+
+.card .face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-size: 100% 100%;
+  border-radius: var(--card-r);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.card .face.back { transform: rotateY(180deg); }
+
+.card.dragging .face {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.card.hint .face.front,
+.card.hint .face.back {
+  animation: hintPulse 0.55s ease-in-out 3;
+}
+.slot.hint {
+  animation: hintPulseSlot 0.55s ease-in-out 3;
+}
+@keyframes hintPulse {
+  0%, 100% { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+  50% { box-shadow: 0 0 0 4px rgba(255, 235, 130, 0.95), 0 0 18px 6px rgba(255, 235, 130, 0.6); }
+}
+@keyframes hintPulseSlot {
+  0%, 100% { box-shadow: none; }
+  50% { box-shadow: 0 0 0 4px rgba(255, 235, 130, 0.95), 0 0 18px 6px rgba(255, 235, 130, 0.6); }
+}
+
+.card.shake { animation: shake 0.4s ease; }
+@keyframes shake {
+  0%, 100% { margin-left: 0; }
+  25% { margin-left: -6px; }
+  50% { margin-left: 6px; }
+  75% { margin-left: -4px; }
+}
+
+/* ---------- fx canvas (win animation) ---------- */
+
+#fx {
+  position: fixed;
+  inset: 0;
+  z-index: 1800;
+  pointer-events: none;
+  display: none;
+}
+#fx.active { display: block; pointer-events: auto; }
+
+/* ---------- toast ---------- */
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 60px;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(15, 15, 40, 0.88);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 1900;
+  max-width: 80vw;
+  text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- modal ---------- */
+
+#modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 30, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+#modal.hidden, .modal-page.hidden { display: none; }
+
+.modal-box {
+  background: linear-gradient(to bottom, #494f96, #383e85);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 26px 32px;
+  color: #fff;
+  min-width: 300px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+.modal-box h2 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+.modal-sub { color: rgba(255, 255, 255, 0.7); font-size: 14px; margin-bottom: 16px; }
+
+.diff-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.diff-options label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.diff-options label:hover { background: rgba(255, 255, 255, 0.08); }
+.diff-options label:has(input:checked) {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.diff-options span { display: flex; flex-direction: column; }
+.diff-options small { color: rgba(255, 255, 255, 0.6); font-size: 12px; }
+
+.modal-buttons { display: flex; gap: 10px; justify-content: flex-end; }
+.modal-buttons button {
+  padding: 8px 20px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.modal-buttons button:hover { background: rgba(255, 255, 255, 0.2); }
+.modal-buttons button.primary {
+  background: #e9ecff;
+  color: #2b306b;
+  border-color: transparent;
+  font-weight: 600;
+}
+.modal-buttons button.primary:hover { background: #fff; }

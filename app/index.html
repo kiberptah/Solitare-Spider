@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Spider Solitaire</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="toolbar">
+    <div class="tb-left">
+      <button id="btn-new" title="New game (F2)">New Game</button>
+      <button id="btn-undo" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="btn-hint" title="Hint (H)">Hint</button>
+      <button id="btn-sound" title="Toggle sound (M)">&#128266;</button>
+    </div>
+    <div class="tb-right">
+      <span class="stat">Score <b id="stat-score">500</b></span>
+      <span class="stat">Moves <b id="stat-moves">0</b></span>
+      <span class="stat">Time <b id="stat-time">0:00</b></span>
+    </div>
+  </header>
+
+  <div id="table">
+    <div id="slots"></div>
+    <div id="cards"></div>
+  </div>
+
+  <canvas id="fx"></canvas>
+  <div id="toast"></div>
+
+  <div id="modal" class="hidden">
+    <div class="modal-box">
+      <div id="modal-newgame" class="modal-page hidden">
+        <h2>New Game</h2>
+        <p class="modal-sub">Choose difficulty</p>
+        <div class="diff-options">
+          <label><input type="radio" name="suits" value="1"> <span><b>1 Suit</b><small>Easy &mdash; Spades only</small></span></label>
+          <label><input type="radio" name="suits" value="2"> <span><b>2 Suits</b><small>Medium &mdash; Spades &amp; Hearts</small></span></label>
+          <label><input type="radio" name="suits" value="3"> <span><b>3 Suits</b><small>Hard &mdash; Spades, Hearts &amp; Diamonds</small></span></label>
+          <label><input type="radio" name="suits" value="4"> <span><b>4 Suits</b><small>Expert &mdash; all suits</small></span></label>
+        </div>
+        <div class="modal-buttons">
+          <button id="btn-start" class="primary">Deal</button>
+          <button id="btn-cancel">Cancel</button>
+        </div>
+      </div>
+      <div id="modal-win" class="modal-page hidden">
+        <h2>You Won!</h2>
+        <p class="modal-sub" id="win-stats"></p>
+        <div class="modal-buttons">
+          <button id="btn-again" class="primary">Play Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/cards.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

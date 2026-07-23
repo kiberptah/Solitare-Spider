@@ -5,8 +5,7 @@
 "use strict";
 
 var SOUND_DEFS = {
-  shuffle:  { volume: 0.9 }, // new game: cards being shuffled before the deal
-  deal:     { volume: 0.8 }, // a row of 10 cards dealt from the stock
+  deal:     { volume: 0.8 }, // opening deal and every stock deal (row of 10 cards)
   pickup:   { volume: 0.5 }, // picking up a card/run with the mouse
   drop:     { volume: 0.7 }, // dropping a run on a valid spot
   flip:     { volume: 0.6 }, // a face-down card turning face up

@@ -34,8 +34,7 @@
   }
 
   function openWin(stats) {
-    document.getElementById("win-stats").textContent =
-      "Score " + stats.score + " · " + stats.moves + " moves · " + stats.time;
+    document.getElementById("win-stats").textContent = i18n.t("win.stats", stats);
     pageNew.classList.add("hidden");
     pageWin.classList.remove("hidden");
     modal.classList.remove("hidden");
@@ -67,6 +66,35 @@
   document.getElementById("btn-again").addEventListener("click", function () {
     closeModal();
     ui.startGame(savedSuits());
+  });
+
+  /* ---------- localization ---------- */
+
+  function applyTranslations() {
+    document.title = i18n.t("app.title");
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      el.textContent = i18n.t(el.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+      el.title = i18n.t(el.dataset.i18nTitle);
+    });
+  }
+
+  var langSelect = document.getElementById("lang-select");
+  function populateLangSelect() {
+    langSelect.innerHTML = "";
+    i18n.langs.forEach(function (code) {
+      var opt = document.createElement("option");
+      opt.value = code;
+      opt.textContent = i18n.names[code] || code;
+      langSelect.appendChild(opt);
+    });
+    langSelect.value = i18n.lang;
+    langSelect.style.display = i18n.langs.length > 1 ? "" : "none";
+  }
+  langSelect.addEventListener("change", function () {
+    i18n.setLang(langSelect.value);
+    applyTranslations();
   });
 
   var soundBtn = document.getElementById("btn-sound");
@@ -103,22 +131,26 @@
     }
   });
 
-  var remaining = urls.length;
+  var remaining = urls.length + 1; // images + translations
   var booted = false;
   function boot() {
     if (booted) return;
     booted = true;
+    populateLangSelect();
+    applyTranslations();
     ui = new UI(sound, images);
     ui.onWin = openWin;
     window.spiderUI = ui; // debug/testing handle
     ui.startGame(savedSuits());
   }
+  function ready() {
+    remaining--;
+    if (remaining === 0) boot();
+  }
+  i18n.load(ready);
   urls.forEach(function (url) {
     var img = new Image();
-    img.onload = img.onerror = function () {
-      remaining--;
-      if (remaining === 0) boot();
-    };
+    img.onload = img.onerror = ready;
     img.src = url;
     images[url] = img;
   });

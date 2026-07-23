@@ -32,6 +32,9 @@ def on_activate(app):
     settings = webview.get_settings()
     # The opening deal plays sounds before the first click.
     settings.set_media_playback_requires_user_gesture(False)
+    # Let the game read assets/lang/translations.csv over XHR from file://.
+    settings.set_allow_file_access_from_file_urls(True)
+    settings.set_allow_universal_access_from_file_urls(True)
 
     # Match the table gradient so resizing never flashes white.
     bg = Gdk.RGBA()

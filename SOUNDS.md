@@ -13,8 +13,7 @@ WebKitGTK in the Flatpak, small files).
 
 | File name  | When it plays                                              | Suggested character                          |
 | ---------- | ---------------------------------------------------------- | -------------------------------------------- |
-| `shuffle`  | Start of a new game, just before the opening deal          | Riffle shuffle of a deck, ~1 s               |
-| `deal`     | The opening deal and every stock deal (row of 10 cards)    | Rapid card-slide flutter, ~0.5–1 s           |
+| `deal`     | The opening deal (10 face-up cards) and every stock deal (row of 10 cards) | Rapid card-slide flutter, ~0.5–1 s |
 | `pickup`   | Picking up a card or run with the mouse                    | Very short, soft card slide/tick             |
 | `drop`     | Dropping a run on a valid spot (also plays on undo)        | Short card landing on felt, slightly thicker |
 | `flip`     | A face-down card turning face up                           | Quick snap/flick, ~0.2 s                     |
@@ -30,7 +29,7 @@ there if a file you pick is too loud/quiet).
 
 Trigger points, all in [app/js/ui.js](app/js/ui.js):
 
-- `startGame()` — `shuffle`, then `deal` 250 ms later
+- `startGame()` — `deal` as the ten face-up cards fly out
 - `doDeal()` — `deal` (or `invalid` + toast when blocked by an empty column)
 - `onPointerMove()` — `pickup` when a drag actually starts
 - `autoMove()` — `pickup` before a double-click auto-move

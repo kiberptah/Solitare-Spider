@@ -32,7 +32,20 @@ a small Flatpak on Linux.
 
 Double-click `Start Spider.bat` (opens an Edge app window), or just open
 `app/index.html` in any browser. Everything works from `file://` — no server
-needed.
+needed. (One caveat: opening `index.html` directly in a browser runs
+English-only, because browsers block reading the translations CSV from
+`file://`. The `.bat` and the Flatpak enable it.)
+
+## Localization
+
+UI text lives in `app/assets/lang/translations.csv` (UTF-8): one `key`
+column, then one column per language, e.g. `key,en,ru`. The `_name` row is
+the language's display name in the in-game dropdown. To fix a translation,
+edit the cell. To add a language, add a column — the dropdown picks it up
+automatically. Quote cells that contain commas (`"a, b"`). Empty cells fall
+back to English. `{score}`-style placeholders must be kept in translated
+strings. The chosen language is remembered between sessions; the first run
+defaults to the system language when available.
 
 ## Building the Flatpak (Linux Mint)
 
@@ -53,6 +66,7 @@ To test the Linux shell without Flatpak first:
 ## Project layout
 
 - `app/` — the game itself (this whole folder is what gets installed)
+  - `js/i18n.js` — localization (CSV loader, see Localization above)
   - `js/cards.js` — deck building
   - `js/game.js` — rules engine (pure logic, no DOM)
   - `js/ui.js` — rendering, drag & drop, animations, win cascade
@@ -60,6 +74,7 @@ To test the Linux shell without Flatpak first:
   - `js/main.js` — bootstrap, toolbar, modals, shortcuts
   - `assets/cards/` — downscaled card art (generated from `HD Playing Cards/`)
   - `assets/sounds/` — **put sound files here**, see `SOUNDS.md`
+  - `assets/lang/translations.csv` — all UI text, editable (see Localization)
 - `HD Playing Cards/` — original source art (not shipped)
 - `linux/` — Flatpak manifest, GTK/WebKit shell, desktop entry, icon
 - `Start Spider.bat` — Windows launcher for testing

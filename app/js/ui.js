@@ -237,36 +237,38 @@ UI.prototype.startGame = function (numSuits) {
   this.buildCards();
   this.hintIdx = 0;
 
-  // Everything starts face down on the stock, then the opening deal fans out.
+  // The face-down layout starts already in place; only the ten face-up top
+  // cards are dealt from the stock, one per column.
   var m = this.metrics;
-  this.game.allCards.forEach(function (card, i) {
+  var targets = this.computeTargets();
+  var topIds = [];
+  for (var col = 0; col < 10; col++) {
+    var pile = this.game.columns[col];
+    topIds.push(pile[pile.length - 1].id);
+  }
+  this.game.allCards.forEach(function (card) {
     var el = self.cardEls[card.id];
-    var t = { x: m.stockX, y: m.stockY, z: i, faceUp: false, zone: "stock", grabbable: false };
+    var t = targets[card.id];
+    if (topIds.indexOf(card.id) !== -1) {
+      t = { x: m.stockX, y: m.stockY, z: 300 + topIds.indexOf(card.id),
+            faceUp: false, zone: "stock", grabbable: false };
+    }
     el.style.transform = "translate3d(" + t.x + "px," + t.y + "px,0)";
     el.style.zIndex = t.z;
-    el.classList.remove("faceup");
+    el.classList.toggle("faceup", t.faceUp);
     self.lastTargets[card.id] = t;
   });
   void this.tableEl.offsetWidth;
 
   var delays = {};
-  var seq = 0;
-  for (var row = 0; row < 6; row++) {
-    for (var col = 0; col < 10; col++) {
-      if (row < this.game.columns[col].length) {
-        delays[this.game.columns[col][row].id] = 150 + seq * 18;
-        seq++;
-      }
-    }
-  }
-  this.sound.play("shuffle");
-  this.sound.play("deal", 250);
+  topIds.forEach(function (id, i) { delays[id] = 60 + i * 55; });
+  this.sound.play("deal", 60);
   // Not requestAnimationFrame: rAF stalls in background tabs and the deal
   // would never happen. The forced reflow above already committed the
   // starting positions, so a short timeout animates correctly.
   setTimeout(function () { self.sync({ delays: delays }); }, 30);
 
-  var total = 150 + seq * 18 + 400;
+  var total = 60 + 10 * 55 + 400;
   this.busyUntil = Date.now() + total;
   this.timerStart = Date.now() + total;
   this.timerRunning = true;
@@ -379,7 +381,7 @@ UI.prototype.doDeal = function () {
   var result = this.game.dealRow();
   if (!result.ok) {
     if (result.reason === "empty-column") {
-      this.toast("You may not deal a new row while any column is empty.");
+      this.toast(i18n.t("toast.dealBlocked"));
       this.sound.play("invalid");
       this.shakeStock();
     }
@@ -427,8 +429,8 @@ UI.prototype.showHint = function () {
   if (this.busy() || !this.game) return;
   var moves = this.game.findMoves();
   if (moves.length === 0) {
-    if (this.game.stock.length > 0) this.toast("No useful moves — deal a new row.");
-    else this.toast("No moves available. Undo or start a new game.");
+    if (this.game.stock.length > 0) this.toast(i18n.t("toast.dealHint"));
+    else this.toast(i18n.t("toast.noMoves"));
     this.sound.play("invalid");
     return;
   }

@@ -15,6 +15,7 @@ toolbar.undo.tip,Undo (Ctrl+Z),Отменить ход (Ctrl+Z)
 toolbar.hint.tip,Hint (H),Подсказка (H)
 toolbar.sound.tip,Toggle sound (M),Звук вкл/выкл (M)
 toolbar.lang.tip,Language,Язык
+toolbar.fullscreen.tip,Fullscreen,Во весь экран
 stats.score,Score,Очки
 stats.moves,Moves,Ходы
 stats.time,Time,Время

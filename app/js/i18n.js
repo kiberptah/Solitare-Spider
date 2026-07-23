@@ -17,6 +17,7 @@ var I18N_DEFAULTS = {
   "toolbar.hint.tip": "Hint (H)",
   "toolbar.sound.tip": "Toggle sound (M)",
   "toolbar.lang.tip": "Language",
+  "toolbar.fullscreen.tip": "Fullscreen",
   "stats.score": "Score",
   "stats.moves": "Moves",
   "stats.time": "Time",

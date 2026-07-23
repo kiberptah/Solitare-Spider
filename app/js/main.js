@@ -99,6 +99,18 @@
     applyTranslations();
   });
 
+  document.getElementById("btn-fullscreen").addEventListener("click", function () {
+    var doc = document;
+    if (doc.fullscreenElement || doc.webkitFullscreenElement) {
+      (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc);
+    } else {
+      var root = doc.documentElement;
+      var req = root.requestFullscreen || root.webkitRequestFullscreen;
+      var p = req.call(root);
+      if (p && p.catch) p.catch(function () { /* blocked: stay windowed */ });
+    }
+  });
+
   var soundBtn = document.getElementById("btn-sound");
   function renderSoundBtn() {
     soundBtn.innerHTML = sound.muted ? "&#128263;" : "&#128266;";

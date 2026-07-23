@@ -84,7 +84,8 @@ body {
   background: rgba(255, 255, 255, 0.30);
 }
 
-#btn-sound {
+#btn-sound,
+#btn-fullscreen {
   padding: 0 10px;
   font-size: 22px;
 }

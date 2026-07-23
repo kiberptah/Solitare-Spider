@@ -10,15 +10,17 @@
   <header id="toolbar">
     <div class="tb-left">
       <button id="btn-new" data-i18n="toolbar.new" data-i18n-title="toolbar.new.tip">New Game</button>
-      <button id="btn-undo" data-i18n="toolbar.undo" data-i18n-title="toolbar.undo.tip">Undo</button>
-      <button id="btn-hint" data-i18n="toolbar.hint" data-i18n-title="toolbar.hint.tip">Hint</button>
-      <button id="btn-sound" data-i18n-title="toolbar.sound.tip">&#128266;</button>
-      <select id="lang-select" data-i18n-title="toolbar.lang.tip"></select>
+      <button id="btn-undo" data-i18n-title="toolbar.undo.tip"><span class="btn-emoji">&#8634;</span><span data-i18n="toolbar.undo">Undo</span></button>
+      <button id="btn-hint" data-i18n-title="toolbar.hint.tip"><span class="btn-emoji">&#128269;</span><span data-i18n="toolbar.hint">Hint</span></button>
     </div>
-    <div class="tb-right">
+    <div class="tb-center">
       <span class="stat"><span data-i18n="stats.score">Score</span> <b id="stat-score">500</b></span>
       <span class="stat"><span data-i18n="stats.moves">Moves</span> <b id="stat-moves">0</b></span>
       <span class="stat"><span data-i18n="stats.time">Time</span> <b id="stat-time">0:00</b></span>
+    </div>
+    <div class="tb-right">
+      <button id="btn-sound" data-i18n-title="toolbar.sound.tip">&#128266;</button>
+      <select id="lang-select" data-i18n-title="toolbar.lang.tip"></select>
     </div>
   </header>
 
@@ -56,6 +58,7 @@
     </div>
   </div>
 
+  <script src="assets/lang/translations.csv.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/cards.js"></script>
   <script src="js/game.js"></script>

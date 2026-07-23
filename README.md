@@ -32,9 +32,7 @@ a small Flatpak on Linux.
 
 Double-click `Start Spider.bat` (opens an Edge app window), or just open
 `app/index.html` in any browser. Everything works from `file://` — no server
-needed. (One caveat: opening `index.html` directly in a browser runs
-English-only, because browsers block reading the translations CSV from
-`file://`. The `.bat` and the Flatpak enable it.)
+needed.
 
 ## Localization
 
@@ -46,6 +44,13 @@ automatically. Quote cells that contain commas (`"a, b"`). Empty cells fall
 back to English. `{score}`-style placeholders must be kept in translated
 strings. The chosen language is remembered between sessions; the first run
 defaults to the system language when available.
+
+One special case: when `index.html` is opened directly from disk (not via
+`Start Spider.bat`, the Flatpak, or a web server), browsers refuse to read
+the CSV, so the game uses `assets/lang/translations.csv.js` instead — the
+same CSV text wrapped as a script. If you edit translations and run the game
+that way, mirror your change in both files; in every other launch mode the
+real CSV wins and the `.js` copy is ignored.
 
 ## Building the Flatpak (Linux Mint)
 

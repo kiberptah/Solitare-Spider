@@ -108,9 +108,18 @@ I18n.prototype._pickLang = function () {
   this.lang = this.langs.indexOf(nav) !== -1 ? nav : "en";
 };
 
+/* Used when the CSV itself is unreadable (plain file:// open): the same CSV
+   text shipped as a script, see assets/lang/translations.csv.js. */
+I18n.prototype._useFallback = function () {
+  if (this.langs.length > 1) return; // real CSV already loaded
+  if (typeof TRANSLATIONS_CSV_FALLBACK !== "undefined") {
+    try { this._build(TRANSLATIONS_CSV_FALLBACK); } catch (e) {}
+  }
+};
+
 I18n.prototype.load = function (done) {
   var self = this;
-  var finish = function () { self._pickLang(); done(); };
+  var finish = function () { self._useFallback(); self._pickLang(); done(); };
   try {
     var xhr = new XMLHttpRequest();
     xhr.open("GET", "assets/lang/translations.csv");

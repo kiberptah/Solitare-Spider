@@ -28,6 +28,8 @@
     var suits = savedSuits();
     var radios = document.querySelectorAll('input[name="suits"]');
     radios.forEach(function (r) { r.checked = parseInt(r.value, 10) === suits; });
+    // Nothing to cancel back to before the first deal.
+    document.getElementById("btn-cancel").style.display = (ui && ui.game) ? "" : "none";
     pageWin.classList.add("hidden");
     pageNew.classList.remove("hidden");
     modal.classList.remove("hidden");
@@ -112,6 +114,7 @@
   window.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       if (modalOpen() && !pageWin.classList.contains("hidden")) return; // win modal stays
+      if (!ui || !ui.game) return; // opening dialog: no game to return to
       closeModal();
       return;
     }
@@ -141,7 +144,7 @@
     ui = new UI(sound, images);
     ui.onWin = openWin;
     window.spiderUI = ui; // debug/testing handle
-    ui.startGame(savedSuits());
+    openNewGame(); // let the player pick a difficulty before the first deal
   }
   function ready() {
     remaining--;

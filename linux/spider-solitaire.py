@@ -38,7 +38,7 @@ def on_activate(app):
 
     # Match the table gradient so resizing never flashes white.
     bg = Gdk.RGBA()
-    bg.parse("#575DA4")
+    bg.parse("#004400")
     webview.set_background_color(bg)
 
     webview.load_uri(GAME_URI)

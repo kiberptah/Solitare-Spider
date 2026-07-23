@@ -273,7 +273,7 @@ body {
   left: 50%;
   bottom: 60px;
   transform: translateX(-50%) translateY(20px);
-  background: rgba(15, 15, 40, 0.88);
+  background: rgba(8, 28, 10, 0.9);
   color: #fff;
   padding: 10px 22px;
   border-radius: 8px;
@@ -296,7 +296,7 @@ body {
 #modal {
   position: fixed;
   inset: 0;
-  background: rgba(10, 10, 30, 0.55);
+  background: rgba(4, 18, 5, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -309,7 +309,7 @@ body {
 }
 
 .modal-box {
-  background: linear-gradient(to bottom, #494f96, #383e85);
+  background: linear-gradient(to bottom, #1c5a23, #0f3d15);
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 12px;
   padding: 26px 32px;
@@ -389,8 +389,8 @@ body {
 }
 
 .modal-buttons button.primary {
-  background: #e9ecff;
-  color: #2b306b;
+  background: #eaffe9;
+  color: #17421b;
   border-color: transparent;
   font-weight: 600;
 }
